@@ -23,8 +23,8 @@ FROM node:24-trixie AS build
 # Can be a tag, release, but prefer a commit hash because it's not changeable
 # https://github.com/bitwarden/clients/commit/${VAULT_VERSION}
 #
-# Using https://github.com/vaultwarden/vw_web_builds/tree/v2026.7.0
-ARG VAULT_VERSION=d2a095eb800fe80a9bc524579b974796eae51994
+# Using https://github.com/vaultwarden/vw_web_builds/tree/v2026.10.1
+ARG VAULT_VERSION=2470758af0a606238bf8dc521dcb8fb6c57eaa6a
 ENV VAULT_VERSION=$VAULT_VERSION
 ENV VAULT_FOLDER=bw_clients
 ENV CHECKOUT_TAGS=false
