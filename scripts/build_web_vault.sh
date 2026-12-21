@@ -19,15 +19,13 @@ npm --version
 
 # Build
 pushd "${VAULT_FOLDER}"
-# Apply self-host patches to the checked-out web client (no telemetry)
-git apply "${BASEDIR}/../patches/selfhost-no-telemetry.patch"
 npm ci
 
 pushd apps/web
 npm run dist:oss:selfhost
 
-# Delete debugging map files to reduce size (~30-40%)
-find build -name "*.map" -delete
+# Delete debugging map files, optional
+#find build -name "*.map" -delete
 
 # Create vw-version.json with the latest tag from the remote repo.
 printf '{"version":"%s"}' \
