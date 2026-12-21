@@ -19,6 +19,8 @@ npm --version
 
 # Build
 pushd "${VAULT_FOLDER}"
+# Apply self-host patches to the checked-out web client (no telemetry)
+git apply "${BASEDIR}/../patches/selfhost-no-telemetry.patch"
 npm ci
 
 pushd apps/web

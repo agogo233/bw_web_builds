@@ -31,8 +31,9 @@ ENV CHECKOUT_TAGS=false
 
 WORKDIR /bw_web_builds
 
-# Copy scripts and optional build environment
+# Copy scripts, self-host patches and optional build environment
 COPY scripts ./scripts
+COPY patches ./patches
 # Use a glob pattern here so builds will continue even if the `.build_env` does not exists
 COPY .build_env* ./
 
